@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_price_regression",
+  "source_file": "CH2_2_Target_Variable_Analysis.sas",
+  "source_blob_sha": "b006d935b7bf39c757f3610fc9bf304e74c26753",
+  "source_commit": "9184cc49b297ae061bddba300630297f3b6c07f9",
+  "notes": "Price outlier filter, log transform, UNIVARIATE, MEANS and the forward-selection PROC REG from CH2_2_Target_Variable_Analysis.sas on 70 sample rows from listings_clean.csv inlined as datalines."
+}

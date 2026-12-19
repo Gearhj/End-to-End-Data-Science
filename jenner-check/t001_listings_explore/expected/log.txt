@@ -1,0 +1,149 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows taken from listings_clean.csv; the book's PROC IMPORT step reads the full file. */
+5          LIBNAME MYDATA BASE "%sysfunc(pathname(work))";
+NOTE: Libref MYDATA refers to the same physical library as WORK.
+NOTE: Libref MYDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_58a61c47a1e04275aa606f9b9ba40d21/work/df05a42f-127c-4fab-8f8d-06acfd854615
+6
+7          DATA MYDATA.Listings;
+8            INFILE DATALINES DSD TRUNCOVER;
+9            INPUT host_id neighbourhood_group_cleansed :$20. room_type :$20. price accommodates bathrooms;
+10           DATALINES;
+51         ;
+52         RUN;
+
+NOTE: The data set MYDATA.LISTINGS has 40 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         /*Exploring data files*/
+55
+56         PROC CONTENTS DATA=MYDATA.Listings; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         PROC FREQ DATA=MYDATA.LISTINGS;
+59         	TABLES neighbourhood_group_cleansed;
+60         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         PROC FREQ DATA=MYDATA.LISTINGS ORDER=FREQ;
+63         	TABLES neighbourhood_group_cleansed;
+64         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         PROC FREQ DATA=MYDATA.LISTINGS ORDER=FREQ;
+67         	TABLES neighbourhood_group_cleansed * room_type /
+68         	NOCOL NOROW NOPERCENT OUT=room_freq;
+69         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: The data set WORK.ROOM_FREQ has 4 observations and 4 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         PROC UNIVARIATE DATA=MYDATA.LISTINGS;
+72           VAR Price;
+73           HISTOGRAM;
+74         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+75
+76         PROC MEANS DATA=MYDATA.LISTINGS;
+77           VAR price accommodates bathrooms;
+78         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         PROC MEANS DATA=MYDATA.LISTINGS N NMISS MIN MAX MEAN MEDIAN STDDEV;
+81           CLASS room_type;
+82           VAR price accommodates bathrooms;
+83           OUTPUT OUT=list_stats;
+84         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: The data set WORK.LIST_STATS has 15 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         PROC SUMMARY DATA=MYDATA.LISTINGS;
+87           VAR price accommodates bathrooms;
+88           OUTPUT OUT=list_sum;
+89         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: The data set WORK.LIST_SUM has 5 observations and 6 variables.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         PROC SORT DATA=MYDATA.LISTINGS OUT=list_sort;
+92           BY host_id;
+93         RUN;
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: The data set WORK.LIST_SORT has 40 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         DATA WORK.TEST;
+96           SET MYDATA.LISTINGS;
+97           WHERE accommodates le 4;
+98         RUN;
+
+NOTE: There were 38 observations read from the data set MYDATA.LISTINGS.
+      WHERE accommodates<=4;
+NOTE: The data set WORK.TEST has 38 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+99
+100        DATA WORK.TEST;
+101          SET MYDATA.LISTINGS;
+102          IF accommodates le 4;
+103        RUN;
+
+NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.
+NOTE: The data set WORK.TEST has 38 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T11:37:58.851520Z",
+  "_captured_run_id": "r_58a61c47a1e04275aa606f9b9ba40d21",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MYDATA.LISTINGS has 40 observations and 6 variables.",
+    "NOTE: There were 40 observations read from the data set MYDATA.LISTINGS.",
+    "NOTE: The data set WORK.ROOM_FREQ has 4 observations and 4 variables.",
+    "NOTE: The data set WORK.LIST_STATS has 15 observations and 7 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

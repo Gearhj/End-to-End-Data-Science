@@ -1,0 +1,276 @@
+                                                   The Jenner System             11:38 Saturday, December 19, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Price
+
+                                                        Moments
+
+                            N                          70    Sum Weights                 70
+                            Mean               119.457143    Sum Observations          8362
+                            Std Deviation       53.049795    Variance            2814.28075
+                            Skewness           1.03584653    Kurtosis            1.38893899
+                            Uncorrected SS        1193086    Corrected SS        194185.371
+                            Coeff Variation    44.4090606    Std Error Mean      6.34066327
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     119.4571     Std Deviation           53.04979
+                                 Median   120.0000     Variance                    2814
+                                 Mode     150.0000     Range                  259.00000
+                                                       Interquartile Range     70.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  18.83985    Pr > |t|    <.0001
+                                    Sign           M        35    Pr >= |M|   <.0001
+                                    Signed Rank    S    1242.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         299.0
+                                                 99%              299.0
+                                                 95%              225.0
+                                                 90%              182.5
+                                                 75% Q3           150.0
+                                                 50% Median       120.0
+                                                 25% Q1            80.0
+                                                 10%               60.0
+                                                 5%                50.0
+                                                 1%                40.0
+                                                 0% Min            40.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             40       46          215       22
+                                             44       37          225        3
+                                             50       41          225       62
+                                             50       39          272       32
+                                             52       40          299       26
+
+                                                   The Jenner System             11:38 Saturday, December 19, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Price
+
+                                                        Moments
+
+                            N                          70    Sum Weights                 70
+                            Mean               119.457143    Sum Observations          8362
+                            Std Deviation       53.049795    Variance            2814.28075
+                            Skewness           1.03584653    Kurtosis            1.38893899
+                            Uncorrected SS        1193086    Corrected SS        194185.371
+                            Coeff Variation    44.4090606    Std Error Mean      6.34066327
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     119.4571     Std Deviation           53.04979
+                                 Median   120.0000     Variance                    2814
+                                 Mode     150.0000     Range                  259.00000
+                                                       Interquartile Range     70.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  18.83985    Pr > |t|    <.0001
+                                    Sign           M        35    Pr >= |M|   <.0001
+                                    Signed Rank    S    1242.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         299.0
+                                                 99%              299.0
+                                                 95%              225.0
+                                                 90%              182.5
+                                                 75% Q3           150.0
+                                                 50% Median       120.0
+                                                 25% Q1            80.0
+                                                 10%               60.0
+                                                 5%                50.0
+                                                 1%                40.0
+                                                 0% Min            40.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             40       46          215       22
+                                             44       37          225        3
+                                             50       41          225       62
+                                             50       39          272       32
+                                             52       40          299       26
+
+                                                   The Jenner System             11:38 Saturday, December 19, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  Price_Log
+
+                                                        Moments
+
+                            N                          70    Sum Weights                 70
+                            Mean               4.68893705    Sum Observations    328.225594
+                            Std Deviation      0.44065976    Variance            0.19418102
+                            Skewness           -0.0771412    Kurtosis            -0.4102403
+                            Uncorrected SS     1552.42764    Corrected SS        13.3984904
+                            Coeff Variation    9.39786034    Std Error Mean      0.05266891
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     4.688937     Std Deviation            0.44066
+                                 Median   4.787492     Variance                 0.19418
+                                 Mode     5.010635     Range                    2.01156
+                                                       Interquartile Range      0.62861
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  89.02665    Pr > |t|    <.0001
+                                    Sign           M        35    Pr >= |M|   <.0001
+                                    Signed Rank    S    1242.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       5.70044
+                                                 99%            5.70044
+                                                 95%            5.41610
+                                                 90%            5.20666
+                                                 75% Q3         5.01064
+                                                 50% Median     4.78749
+                                                 25% Q1         4.38203
+                                                 10%            4.09434
+                                                 5%             3.91202
+                                                 1%             3.68888
+                                                 0% Min         3.68888
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        3.68888       46         5.37064       22
+                                        3.78419       37         5.41610        3
+                                        3.91202       41         5.41610       62
+                                        3.91202       39         5.60580       32
+                                        3.95124       40         5.70044       26
+
+                                                   The Jenner System             11:38 Saturday, December 19, 2026     4
+
+                                                  The MEANS Procedure
+
+    Variable            N    N Miss         Minimum         Maximum            Mean          Median         Std Dev
+    ---------------------------------------------------------------------------------------------------------------
+    accommodates       70         0       1.0000000       7.0000000       2.4142857       2.0000000       1.1227923
+    availability_30    70         0       0.0000000      30.0000000      10.5571429       8.0000000       9.5759901
+    bathrooms          70         0       1.0000000       3.0000000       1.1571429       1.0000000       0.4704520
+    guests_included    70         0       1.0000000       5.0000000       1.6857143       1.5000000       0.8935008
+    maximum_nights     70         0       4.0000000    1125.0000000     308.4285714     120.0000000     366.5677695
+    minimum_nights     70         0       1.0000000     100.0000000       6.0285714       3.0000000      13.0683503
+    Price              70         0      40.0000000     299.0000000     119.4571429     120.0000000      53.0497950
+    Price_Log          70         0       3.6888795       5.7004436       4.6889371       4.7874917       0.4406598
+    ---------------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System             11:38 Saturday, December 19, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: Price_Log                                              
+
+                                         Number of Observations Read        70
+                                         Number of Observations Used        70
+
+                                               Forward Selection: Step 1
+                           Variable accommodates Entered: R-Square = 0.1323 and C(p) = 1.9334
+
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   1.77260   1.77260     10.37    0.0020
+                           Error                  68  11.62589   0.17097                    
+                           Corrected Total        69  13.39849                              
+
+          Variable      Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F  Variance Inflation
+          ------------  ------------------  --------------  ----------  --------  --------  ------------------
+          Intercept                4.34429         0.11789   232.15554   1357.88    <.0001                   0
+          accommodates             0.14275         0.04433     1.77260     10.37    0.0020             1.00000
+
+                                            Bounds on condition number: 1, 1
+
+
+                                               Forward Selection: Step 2
+                         Variable minimum_nights Entered: R-Square = 0.1912 and C(p) = -0.6773
+
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2   2.56167   1.28084      7.92    0.0008
+                           Error                  67  10.83682   0.16174                    
+                           Corrected Total        69  13.39849                              
+
+         Variable        Parameter Estimate  Standard Error  Type II SS   F Value    Pr > F  Variance Inflation
+         --------------  ------------------  --------------  ----------  --------  --------  ------------------
+         Intercept                  4.24566         0.12306   192.53324   1190.36    <.0001                   0
+         accommodates               0.16273         0.04406     2.20636     13.64    0.0004             1.04399
+         minimum_nights             0.00836         0.00379     0.78907      4.88    0.0306             1.04399
+
+                                        Bounds on condition number: 1.044, 4.176
+
+
+                     No other variable met the 0.5000 significance level for entry into the model.
+
+
+                                              Summary of Forward Selection                                       
+
+           Step  Variable Entered  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+       --------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+              1  accommodates                   1            0.1323          0.1323    1.9334     10.37    0.0020
+              2  minimum_nights                 2            0.0589          0.1912   -0.6773      4.88    0.0306
+
+                                                Collinearity Diagnostics                           
+
+                                                                    Proportion of Variation
+                       Number  Eigenvalue  Condition Index  Intercept  accommodates  minimum_nights
+                     --------  ----------  ---------------  ---------  ------------  --------------
+                            1     2.13974          1.00000    0.03069       0.03148         0.06237
+                            2     0.77700          1.65948    0.00893       0.02929         0.83067
+                            3     0.08327          5.06926    0.96037       0.93923         0.10696
+
