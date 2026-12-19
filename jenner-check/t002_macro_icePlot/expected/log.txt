@@ -1,0 +1,134 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock "replicates" data: 12 individuals x 5 horsepower values, as the PDFunction macro would build. */
+5          data replicates;
+6            do obsID = 1 to 12;
+7              base = 12000 + obsID * 1500;
+8              do horsepower = 100 to 300 by 50;
+9                p_MSRP = base + horsepower * (40 + obsID);
+10               output;
+11             end;
+12           end;
+13           drop base;
+14         run;
+
+NOTE: The data set WORK.REPLICATES has 60 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         %macro ICEPlot(
+17         			ICEVar=,
+18         			samples=10,
+19         			YHatVar=
+20         			);
+21         	/*Select a small number of individuals at random*/
+22         	proc summary data = replicates;
+23         		class obsID;
+24         		output out=individuals (where=(_type_ = 1));
+25         	run;
+26
+27         	data individuals;
+28         		set individuals;
+29         		random = ranuni(12345);
+30         	run;
+31
+32         	proc sort data = individuals;
+33         		by random;
+34         	run;
+35
+36         	data sampledIndividuals;
+37         		set individuals;
+38
+39         		if _N_ LE &samples.;
+40         	run;
+41
+42         	proc sort data = sampledIndividuals;
+43         		by obsID;
+44         	run;
+45
+46         	proc sort data = replicates;
+47         		by obsID;
+48         	run;
+49
+50         	data ICEReplicates;
+51         		merge replicates sampledIndividuals (in = s);
+52         		by obsID;
+53
+54         		if s;
+55         	run;
+56
+57         	/*Plot the ICE curves for the sampled individuals*/
+58         	title "ICE Plot (&samples. Samples)";
+59
+60         	proc sgplot data = ICEReplicates;
+61         		series x=&ICEVar. y = &yHatVar. / group=obsID;
+62         	run;
+63
+64         %mend ICEPlot;
+65
+66
+67         %ICEPlot( ICEVar=horsepower, samples=10, YHatVar=p_MSRP );
+NOTE: There were 60 observations read from the data set WORK.REPLICATES.
+NOTE: The data set WORK.INDIVIDUALS has 12 observations and 3 variables.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.INDIVIDUALS.
+NOTE: The data set WORK.INDIVIDUALS has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 12 observations read from the data set WORK.INDIVIDUALS.
+NOTE: The data set WORK.INDIVIDUALS has 12 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.INDIVIDUALS.
+NOTE: The data set WORK.SAMPLEDINDIVIDUALS has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 10 observations read from the data set WORK.SAMPLEDINDIVIDUALS.
+NOTE: The data set WORK.SAMPLEDINDIVIDUALS has 10 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 60 observations read from the data set WORK.REPLICATES.
+NOTE: The data set WORK.REPLICATES has 60 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 60 observations read from the data set WORK.REPLICATES.
+NOTE: There were 10 observations read from the data set WORK.SAMPLEDINDIVIDUALS.
+NOTE: The data set WORK.ICEREPLICATES has 50 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.15 seconds
+      
+

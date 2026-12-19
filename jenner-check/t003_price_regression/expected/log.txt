@@ -1,0 +1,84 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows taken from listings_clean.csv (the book's TRAIN data set is a split of the full file). */
+5          DATA TRAIN;
+6            INFILE DATALINES DSD TRUNCOVER;
+7            INPUT accommodates availability_30 bathrooms guests_included maximum_nights minimum_nights Price;
+8            DATALINES;
+79         ;
+80         RUN;
+
+NOTE: The data set WORK.TRAIN has 70 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         /* Explore the target variable */
+83         PROC UNIVARIATE DATA=TRAIN; VAR Price; HISTOGRAM ; RUN;
+NOTE: There were 70 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+84
+85
+86         /* Eliminate outliers and create log transformed price variable */
+87         DATA Price;
+88         	SET TRAIN;
+89         	WHERE 30 le Price le 750;
+90         	Price_Log = LOG(Price);
+91         RUN;
+
+NOTE: There were 70 observations read from the data set WORK.TRAIN.
+      WHERE (Price>=30 and Price<=750);
+NOTE: The data set WORK.PRICE has 70 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92
+93
+94         PROC UNIVARIATE DATA=WORK.Price;
+95         	VAR Price;
+96         	HISTOGRAM;
+97         RUN;
+NOTE: There were 70 observations read from the data set WORK.PRICE.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+98
+99         PROC UNIVARIATE DATA=WORK.Price; VAR Price_Log; HISTOGRAM; RUN;
+NOTE: There were 70 observations read from the data set WORK.PRICE.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+100
+101
+102        PROC MEANS DATA=Price (KEEP = _NUMERIC_) N NMISS MIN MAX MEAN MEDIAN STD; RUN;
+NOTE: There were 70 observations read from the data set WORK.PRICE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103
+104        PROC REG DATA=WORK.PRICE PLOTS=ALL;
+105        	model Price_Log= accommodates availability_30 bathrooms
+106        					 guests_included maximum_nights minimum_nights/
+107        		selection=forward VIF COLLIN;
+108        RUN;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

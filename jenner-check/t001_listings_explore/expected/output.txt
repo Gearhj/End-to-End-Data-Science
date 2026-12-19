@@ -1,0 +1,177 @@
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        MYDATA.LISTINGS        Observations          40
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/19/2026 11:37:58    Observation Length    72
+                          Last Modified        12/19/2026 11:37:58    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    113
+Filename            /tmp/work/r_58a61c47a1e04275aa606f9b9ba40d21/work/df05a42f-127c-4fab-8f8d-06acfd854615/listings.parq
+                    uet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548022
+Access Permission   rw-r--r--
+File Size (bytes)   4611
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                    #    Variable                        Type    Len
+
+                                    5    accommodates                    Num       8
+                                    6    bathrooms                       Num       8
+                                    1    host_id                         Num       8
+                                    2    neighbourhood_group_cleansed    Char     20
+                                    4    price                           Num       8
+                                    3    room_type                       Char     20
+
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                            Cumulative    Cumulative
+                   neighbourhood_group_cleansed    Frequency     Percent     Frequency      Percent
+                   ---------------------------------------------------------------------------------
+                   Brooklyn                              15       37.50            15        37.50
+                   Manhattan                             25       62.50            40       100.00
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                            Cumulative    Cumulative
+                   neighbourhood_group_cleansed    Frequency     Percent     Frequency      Percent
+                   ---------------------------------------------------------------------------------
+                   Manhattan                             25       62.50            25        62.50
+                   Brooklyn                              15       37.50            40       100.00
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     4
+
+                                                   The FREQ Procedure
+
+                                   Table of neighbourhood_group_cleansed by room_type
+
+                                          neighbourhood_group_cleansed
+                                                    room_type
+
+                                          Frequency|Private |Entire h|  Total
+                                                   |room    |ome/apt |
+                                          ---------+--------+--------+
+                                          Manhattan|     13 |     12 |     25
+                                          ---------+--------+--------+
+                                          Brooklyn |      9 |      6 |     15
+                                          ---------+--------+--------+
+                                          Total          22       18       40
+
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  price
+
+                                                        Moments
+
+                            N                          40    Sum Weights                 40
+                            Mean                  124.175    Sum Observations          4967
+                            Std Deviation      58.8705174    Variance            3465.73782
+                            Skewness            1.1104113    Kurtosis            1.22287835
+                            Uncorrected SS         751941    Corrected SS        135163.775
+                            Coeff Variation    47.4093154    Std Error Mean       9.3082461
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     124.1750     Std Deviation           58.87052
+                                 Median   120.0000     Variance                    3466
+                                 Mode     150.0000     Range                  255.00000
+                                                       Interquartile Range     70.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  13.34032    Pr > |t|    <.0001
+                                    Sign           M        20    Pr >= |M|   <.0001
+                                    Signed Rank    S       410    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         299.0
+                                                 99%              299.0
+                                                 95%              248.5
+                                                 90%              200.0
+                                                 75% Q3           150.0
+                                                 50% Median       120.0
+                                                 25% Q1            79.5
+                                                 10%               60.0
+                                                 5%                54.5
+                                                 1%                44.0
+                                                 0% Min            44.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             44       38          185        8
+                                             50       40          215       23
+                                             59        1          225        3
+                                             60       35          272       33
+                                             60        9          299       27
+
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     6
+
+                                                  The MEANS Procedure
+
+                   Variable         N            Mean         Std Dev         Minimum         Maximum
+                   ----------------------------------------------------------------------------------
+                   price           40     124.1750000      58.8705174      44.0000000     299.0000000
+                   accommodates    40       2.5500000       1.2184479       1.0000000       7.0000000
+                   bathrooms       39       1.1794872       0.5559153       1.0000000       3.0000000
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System             11:37 Saturday, December 19, 2026     7
+
+                                                  The MEANS Procedure
+
+                              N
+      room_type             Obs  Variable       N  N Miss       Minimum       Maximum          Mean        Median
+      -----------------------------------------------------------------------------------------------------------
+      Entire home/apt        18  price         18       0    80.0000000   299.0000000   163.3333333   150.0000000
+                                 accommodates  18       0     1.0000000     7.0000000     3.0000000     3.0000000
+                                 bathrooms     18       0     1.0000000     2.0000000     1.0555556     1.0000000
+
+      Private room           22  price         22       0    44.0000000   150.0000000    92.1363636    80.0000000
+                                 accommodates  22       0     1.0000000     4.0000000     2.1818182     2.0000000
+                                 bathrooms     21       1     1.0000000     3.0000000     1.2857143     1.0000000
+      -----------------------------------------------------------------------------------------------------------
+
+                                                         N
+                                 room_type             Obs  Variable           Std Dev
+                                 -----------------------------------------------------
+                                 Entire home/apt        18  price           60.0529178
+                                                            accommodates     1.4552138
+                                                            bathrooms        0.2357023
+
+                                 Private room           22  price           33.5747857
+                                                            accommodates     0.8528029
+                                                            bathrooms        0.7171372
+                                 -----------------------------------------------------
+

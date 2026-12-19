@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_icePlot",
+  "source_file": "ICE Macro.sas",
+  "source_blob_sha": "d5d006dfa443752973f146837260f7c18c1afe87",
+  "source_commit": "9184cc49b297ae061bddba300630297f3b6c07f9",
+  "notes": "ICEPlot macro as written, called on a mock replicates data set (12 individuals x 5 horsepower values) in the shape the PDFunction macro produces."
+}

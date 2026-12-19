@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_listings_explore",
+  "source_file": "CH2_1_Get_Data.sas",
+  "source_blob_sha": "527bafaf4e08876fd180c0ca447eb81844612e22",
+  "source_commit": "9184cc49b297ae061bddba300630297f3b6c07f9",
+  "notes": "Exploration steps from CH2_1_Get_Data.sas (FREQ, UNIVARIATE, MEANS, SUMMARY, SORT, WHERE vs subsetting IF) on 40 sample rows from listings_clean.csv inlined as datalines; the PROC IMPORT, Teradata and calendar sections are not included."
+}
